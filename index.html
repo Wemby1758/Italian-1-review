@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Italian 1 Midterm Review</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#202631;--muted:#667085;--line:#e4e7ec;--green:#16845b;--red:#b54747;--accent:#176b55;--soft:#e9f4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.side{background:#172d29;color:white;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:21px;font-weight:800;margin:0 8px 4px}.sub{color:#b7cbc4;font-size:12px;margin:0 8px 22px}.nav{display:grid;gap:5px}.nav button{background:transparent;color:#e5efeb;border:0;text-align:left;padding:10px 12px;border-radius:9px}.nav button:hover,.nav button.active{background:#2c4942;color:white}.nav small{display:block;color:#b7cbc4;font-size:11px}.main{max-width:1100px;width:100%;padding:34px clamp(18px,4vw,54px);margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:24px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.title{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:7px 0}.muted{color:var(--muted)}.pill{background:var(--soft);color:var(--accent);padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 3px 14px #18223008}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.topic{border:1px solid var(--line);background:white;border-radius:13px;padding:17px;text-align:left;color:var(--ink)}.topic:hover{border-color:var(--green);transform:translateY(-1px)}.topic strong{display:block;margin:7px 0}.topic span{font-size:13px;color:var(--muted)}.bar{height:9px;background:#edf0f2;border-radius:9px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green);width:0}.q{padding:17px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.q label{display:block;font-weight:650;margin-bottom:9px}.q textarea{width:100%;min-height:68px;resize:vertical;border:1px solid #cfd5dc;border-radius:9px;padding:10px;background:#fff;color:var(--ink)}.q textarea:focus{outline:2px solid #9acbb7;border-color:var(--green)}.answer{display:none;background:#f0f7f3;border-left:3px solid var(--green);padding:10px 13px;margin-top:9px;border-radius:5px;font-size:14px}.answer.show{display:block}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--accent);color:white;font-weight:700}.btn.secondary{background:#edf2ef;color:#24473d}.btn:focus-visible,.nav button:focus-visible,.topic:focus-visible{outline:3px solid #82c9aa;outline-offset:2px}.schedule{width:100%;border-collapse:collapse}.schedule th,.schedule td{padding:9px;border-bottom:1px solid var(--line);text-align:left}.schedule input{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px}.notice{background:#fff8e8;border:1px solid #f1dfb7;padding:12px;border-radius:10px;color:#71521c}.picture{display:flex;gap:15px;align-items:center;background:#f6f8f7;border-radius:12px;padding:15px}.avatar{width:82px;height:82px;border-radius:50%;background:#dcece4;display:grid;place-items:center;font-size:40px;flex:none}.footer{font-size:12px;color:var(--muted);margin-top:32px}.mobile{display:none}
+@media(max-width:760px){.app{display:block}.side{height:auto;position:relative;padding:14px}.brand{display:inline-block}.sub{display:inline-block;margin:0 0 0 8px}.nav{display:flex;overflow:auto;padding-top:12px}.nav button{white-space:nowrap;padding:8px 10px}.nav small{display:none}.main{padding:22px 15px}.top{align-items:flex-start}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand">🇮🇹 Italian 1</div><div class="sub">MIDTERM REVIEW · UNITÀ 1</div><nav class="nav" id="nav" aria-label="Study sections"></nav></aside>
+<main class="main">
+<div class="top"><div><div class="eyebrow">Sentieri · Italian 1</div><h1 class="title" id="pageTitle">Ciao! Ready to review?</h1><div class="muted" id="pageSub">Choose a topic. Each section has its own open-ended practice.</div></div><span class="pill" id="progressPill">0 completed</span></div>
+<div id="content"></div>
+<div class="footer">Practice tip: answer in Italian whenever possible. Use “Show sample answer” to check your work, then revise your response.</div>
+</main></div>
+<script>
+const sections=[
+{id:'home',name:'Overview',icon:'🏠',desc:'Your study dashboard'},
+{id:'formal',name:'Formal vs. informal',icon:'🤝',desc:'Greetings and tu / Lei',qs:[
+['Label each expression formal or informal: “Come stai?”','Informal — uses tu.'],
+['Label each expression formal or informal: “Come sta?”','Formal — uses Lei.'],
+['Rewrite “Come ti chiami?” formally.','Come si chiama?'],
+['Write two greetings you would use with a teacher.','For example: Buongiorno, professore. / Salve, professoressa.'],
+['Write a short informal greeting exchange between two friends.','For example: Ciao! Come stai? Bene, grazie. E tu?'],
+['Explain the difference between tu and Lei.','Tu is informal singular “you”; Lei is formal singular “you”.']
+]},
+{id:'gender',name:'Masculine & feminine',icon:'⚖️',desc:'Identify noun gender',qs:[
+['Classify: ragazzo, ragazza, libro, scuola.','ragazzo: masculine; ragazza: feminine; libro: masculine; scuola: feminine.'],
+['Classify: studente, studentessa, professore, professoressa.','studente: masculine; studentessa: feminine; professore: masculine; professoressa: feminine.'],
+['Write five masculine Italian nouns and five feminine Italian nouns.','Answers vary. Common clues: -o often masculine; -a often feminine.'],
+['Explain why endings are clues, not an absolute rule.','Some nouns ending in -e can be masculine or feminine, so learn their gender with the article.'],
+['Change “il ragazzo” to the feminine form.','la ragazza.']
+]},
+{id:'plural',name:'Singular & plural',icon:'🔢',desc:'Change noun and adjective forms',qs:[
+['Make plural: ragazzo, ragazza, studente.','ragazzi, ragazze, studenti.'],
+['Make plural: libro, penna, lezione, amica.','libri, penne, lezioni, amiche.'],
+['Change to plural: “La ragazza è simpatica.”','Le ragazze sono simpatiche.'],
+['Change to singular: “I ragazzi sono alti.”','Il ragazzo è alto.'],
+['Explain the usual plural endings for nouns ending in -o, -a, and -e.','-o → -i; -a → -e; -e → -i.'],
+['Write one sentence with a masculine plural noun and one with a feminine plural noun.','Answers vary; e.g. I ragazzi sono simpatici. Le ragazze sono intelligenti.']
+]},
+{id:'numbers',name:'Numbers 0–100',icon:'💯',desc:'Spell out numbers and ages',qs:[
+['Write these numbers in Italian: 7, 12, 16, 19, 21.','sette, dodici, sedici, diciannove, ventuno.'],
+['Write these numbers in Italian: 28, 33, 45, 52, 67.','ventotto, trentatré, quarantacinque, cinquantadue, sessantasette.'],
+['Write these numbers in Italian: 74, 81, 96, 100.','settantaquattro, ottantuno, novantasei, cento.'],
+['Write the tens from 20 to 100 in Italian.','venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento.'],
+['Write your age in a complete Italian sentence.','Ho ... anni.'],
+['Write the numbers 1 through 20 in Italian.','uno, due, tre, quattro, cinque, sei, sette, otto, nove, dieci, undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti.']
+]},
+{id:'essere',name:'Essere · to be',icon:'🧩',desc:'Conjugation and sentence practice',qs:[
+['Write all six forms of essere in order: io, tu, lui/lei, noi, voi, loro.','sono, sei, è, siamo, siete, sono.'],
+['Complete: Io ___ italiano; tu ___ intelligente; lei ___ simpatica.','sono; sei; è.'],
+['Complete: Noi ___ studenti; voi ___ americani; loro ___ amici.','siamo; siete; sono.'],
+['Translate: “She is Italian. We are friends. They are intelligent.”','Lei è italiana. Noi siamo amici. Loro sono intelligenti.'],
+['Explain the difference between è and e.','È means “is”; e means “and”.'],
+['Write five original sentences using different forms of essere.','Answers vary; check that the verb agrees with the subject.']
+]},
+{id:'avere',name:'Avere · to have',icon:'📚',desc:'Conjugation, age, and possessions',qs:[
+['Write all six forms of avere in order: io, tu, lui/lei, noi, voi, loro.','ho, hai, ha, abbiamo, avete, hanno.'],
+['Complete: Io ___ sedici anni; tu ___ un libro; lei ___ una penna.','ho; hai; ha.'],
+['Complete: Noi ___ una lezione; voi ___ venti anni; loro ___ due quaderni.','abbiamo; avete; hanno.'],
+['Translate: “I am 16 years old. She has a book. They have two pencils.”','Ho sedici anni. Lei ha un libro. Loro hanno due matite.'],
+['Explain when Italian uses avere instead of essere.','Avere means “to have” and is used for possession and age; essere means “to be”.'],
+['Write four original sentences using avere.','Answers vary; use ho, hai, ha, abbiamo, avete, or hanno correctly.']
+]},
+{id:'verbs',name:'Regular verbs',icon:'✍️',desc:'-ARE, -ERE, and -IRE patterns',qs:[
+['Conjugate parlare for all six subject pronouns.','parlo, parli, parla, parliamo, parlate, parlano.'],
+['Conjugate prendere for all six subject pronouns.','prendo, prendi, prende, prendiamo, prendete, prendono.'],
+['Conjugate dormire for all six subject pronouns.','dormo, dormi, dorme, dormiamo, dormite, dormono.'],
+['Complete: Io ___ italiano (parlare); tu ___ molto (studiare); lei ___ un libro (leggere).','parlo; studi; legge.'],
+['Complete: Noi ___ una penna (prendere); voi ___ a scuola (abitare); loro ___ alle otto (partire).','prendiamo; abitate; partono.'],
+['Explain how regular -ARE, -ERE, and -IRE verbs are conjugated.','Remove -are/-ere/-ire and add the matching endings: -o, -i, -a/-e, -iamo, -ate/-ete/-ite, -ano/-ono/-ono.'],
+['Write five sentences about what you do during a school day using regular verbs.','Answers vary. Check subject-verb agreement.']
+]},
+{id:'time',name:'Telling time',icon:'🕒',desc:'Say and write times',qs:[
+['Write in Italian: 1:00, 2:00, 3:15, 4:30.','È l’una; sono le due; sono le tre e quindici (or e un quarto); sono le quattro e trenta (or e mezza).'],
+['Write in Italian: 5:45, 6:10, 7:30, 8:15.','Sono le sei meno un quarto; sono le sei e dieci; sono le sette e mezza; sono le otto e un quarto.'],
+['Write in Italian: 9:45, 10:20, 11:00.','Sono le dieci meno un quarto; sono le dieci e venti; sono le undici.'],
+['Explain the difference between “È l’una” and “Sono le due”.','Use È l’una for one o’clock; use Sono le for other hours.'],
+['Explain what e mezza, e un quarto, and meno un quarto mean.','Half past, quarter past, and quarter to.'],
+['Translate: “My class starts at eight. Lunch is at twelve fifteen.”','La mia lezione inizia alle otto. Pranzo è alle dodici e un quarto.']
+]},
+{id:'schedule',name:'School-day schedule',icon:'🗓️',desc:'Build and describe a timetable',qs:[
+['Write in Italian what time school starts if it begins at 8:00 a.m.','La scuola inizia alle otto.'],
+['Write a complete sentence saying you have Italian at 9:00.','Ho italiano alle nove.'],
+['Write a complete sentence saying you have math at 10:00 and English at 11:00.','Ho matematica alle dieci e inglese alle undici.'],
+['Write a sentence saying you eat lunch at noon.','Pranzo a mezzogiorno.'],
+['Write a sentence saying school finishes at 3:00 p.m.','La scuola finisce alle tre.'],
+['Create a school-day timetable with at least six classes, lunch, and start/end times. Write every time in Italian.','Answers vary. Include subjects, times, and complete sentences such as Alle otto ho italiano.']
+]},
+{id:'pictures',name:'Picture descriptions',icon:'🖼️',desc:'Describe appearance and personality',qs:[
+['Picture prompt: 👦 A boy with curly brown hair, blue eyes, and a friendly expression. Write at least four Italian sentences describing him.','Example: Lui è un ragazzo. Ha i capelli castani e ricci. Ha gli occhi azzurri. È simpatico.'],
+['Picture prompt: 👩 A tall girl with long blonde hair. She is smiling and holding books. Describe her in Italian.','Example: Lei è una ragazza alta. Ha i capelli biondi e lunghi. Ha dei libri. È sorridente.'],
+['Picture prompt: 👨‍🏫 A male teacher wearing glasses, with short dark hair. Describe him.','Example: Lui è un professore. Ha gli occhiali e i capelli corti e scuri.'],
+['Explain when to use è and when to use ha in a physical description.','Use è for qualities (È alto/a); use ha for things someone has (Ha i capelli castani; ha gli occhi verdi).'],
+['Write a five-sentence description of a person you know without giving their name.','Answers vary. Include person, age if known, hair/eyes, appearance, and personality.']
+]},
+{id:'translation',name:'Translation practice',icon:'🌍',desc:'Translate complete sentences',qs:[
+['Translate: “I am a student. She is 17 years old.”','Sono uno studente / una studentessa. Lei ha diciassette anni.'],
+['Translate: “The girls are nice. The boys are tall.”','Le ragazze sono simpatiche. I ragazzi sono alti.'],
+['Translate: “I have a book and two pencils.”','Ho un libro e due matite.'],
+['Translate: “We have mathematics at ten o’clock.”','Abbiamo matematica alle dieci.'],
+['Translate formally: “How are you? What is your name?”','Come sta? Come si chiama?'],
+['Translate: “I study Italian at school and I speak with my friends.”','Studio italiano a scuola e parlo con i miei amici.']
+]},
+{id:'exam',name:'Mixed practice exam',icon:'📝',desc:'A little of every topic',qs:[
+['Write a formal greeting and an informal greeting, and explain the difference.','Answers vary. Formal: Buongiorno, professore. Informal: Ciao!'],
+['Change to feminine plural: “Il ragazzo è alto e simpatico.”','Le ragazze sono alte e simpatiche.'],
+['Write 38, 61, and 94 in Italian.','trentotto, sessantuno, novantaquattro.'],
+['Conjugate essere and avere completely.','essere: sono, sei, è, siamo, siete, sono. avere: ho, hai, ha, abbiamo, avete, hanno.'],
+['Conjugate parlare, prendere, and dormire for “noi”.','parliamo, prendiamo, dormiamo.'],
+['Write 7:45 and 12:30 in Italian.','Sono le otto meno un quarto. Sono le dodici e mezza.'],
+['Describe a school day with at least four times and four subjects.','Answers vary; use ho + subject + alle + time.'],
+['Write a five-sentence description of a person, using essere and avere.','Answers vary; include accurate adjective agreement.'],
+['Translate: “They are students. They have three books. Their class starts at nine.”','Sono studenti. Hanno tre libri. La loro lezione inizia alle nove.']
+]}
+];
+const nav=document.getElementById('nav'),content=document.getElementById('content');
+let current='home';let completed=JSON.parse(localStorage.getItem('italianReviewDone')||'{}');
+function progress(){let total=sections.filter(s=>s.qs).length;let n=Object.keys(completed).filter(k=>completed[k]).length;document.getElementById('progressPill').textContent=n+' / '+total+' topics completed'}
+function renderNav(){nav.innerHTML=sections.map(s=>'<button class="'+(current===s.id?'active':'')+'" data-id="'+s.id+'">'+s.icon+' '+s.name+(s.qs?'<small>'+(completed[s.id]?'✓ Completed':'Practice section')+'</small>':'')+'</button>').join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.id))}
+function show(id){current=id;renderNav();progress();let s=sections.find(x=>x.id===id);document.getElementById('pageTitle').textContent=id==='home'?'Ciao! Ready to review?':s.name;document.getElementById('pageSub').textContent=id==='home'?'Choose one topic at a time. All exercises require written answers.':s.desc;
+if(id==='home'){let topics=sections.filter(x=>x.qs);content.innerHTML='<div class="card"><h2>Your study dashboard</h2><p class="muted">Work through each topic separately. Type your own answers, reveal sample answers, and mark sections complete when you are comfortable.</p><div class="bar"><i id="overallBar"></i></div><p class="muted" id="overallText"></p></div><div class="grid">'+topics.map(t=>'<button class="topic" data-id="'+t.id+'"><span>'+t.icon+'</span><strong>'+t.name+'</strong><span>'+t.qs.length+' open-ended prompts · '+(completed[t.id]?'Completed':'Not completed')+'</span></button>').join('')+'</div><div class="notice">No multiple-choice questions. Sample answers are examples; some prompts can have many correct responses.</div>';content.querySelectorAll('.topic').forEach(b=>b.onclick=()=>show(b.dataset.id));let n=topics.filter(t=>completed[t.id]).length;document.getElementById('overallBar').style.width=(n/topics.length*100)+'%';document.getElementById('overallText').textContent=n+' of '+topics.length+' topics completed';return}
+if(id==='schedule'){content.innerHTML='<div class="card"><h2>Build your own school timetable</h2><p class="muted">Fill in your subjects and write each time in Italian. Example: Alle otto ho italiano.</p><table class="schedule"><thead><tr><th>Time</th><th>Subject / activity in Italian</th><th>Sentence in Italian</th></tr></thead><tbody>'+['8:00','9:00','10:00','11:00','12:00','1:00','2:00','3:00'].map((t,i)=>'<tr><td>'+t+'</td><td><input aria-label="Subject '+(i+1)+'" placeholder="Italiano"></td><td><input aria-label="Sentence '+(i+1)+'" placeholder="Alle otto ho italiano."></td></tr>').join('')+'</tbody></table></div>'}
+if(s.qs){content.innerHTML='<div class="card"><div class="eyebrow">'+s.qs.length+' written-response questions</div><h2>'+s.name+'</h2><p class="muted">Write your answer in the space provided. Reveal the sample answer when you are ready to check.</p>'+s.qs.map((q,i)=>'<div class="q"><label for="a'+i+'">'+(i+1)+'. '+q[0]+'</label><textarea id="a'+i+'" placeholder="Write your answer here..." aria-label="Answer to question '+(i+1)+'"></textarea><div class="actions"><button class="btn secondary reveal" data-i="'+i+'" aria-expanded="false">Show sample answer</button></div><div class="answer" id="sample'+i+'"><strong>Sample answer:</strong> '+q[1]+'</div></div>').join('')+'<div class="actions"><button class="btn" id="mark">Mark topic complete</button><button class="btn secondary" id="hide">Hide all sample answers</button></div><p class="muted" id="status" aria-live="polite"></p></div>';
+content.querySelectorAll('.reveal').forEach(b=>b.onclick=()=>{let a=document.getElementById('sample'+b.dataset.i);a.classList.toggle('show');b.textContent=a.classList.contains('show')?'Hide sample answer':'Show sample answer';b.setAttribute('aria-expanded',a.classList.contains('show'))});document.getElementById('hide').onclick=()=>{content.querySelectorAll('.answer').forEach(a=>a.classList.remove('show'));content.querySelectorAll('.reveal').forEach(b=>{b.textContent='Show sample answer';b.setAttribute('aria-expanded','false')})};document.getElementById('mark').onclick=()=>{completed[id]=true;localStorage.setItem('italianReviewDone',JSON.stringify(completed));progress();renderNav();document.getElementById('status').textContent='Topic marked complete. You can revisit it any time.'}}
+}
+renderNav();show('home');
+</script></body></html>
